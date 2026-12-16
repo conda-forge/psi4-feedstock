@@ -1,7 +1,7 @@
 {% set name = "psi4" %}
-{% set version = "1.12a5" %}
-{% set commit = "1804150" %}
-{% set sha256 = "3ead9e6cc656a90f3cd16d51b898957c7b5080a753308fa3f7d909ae01dfacfc" %}
+{% set version = "1.12a6" %}
+{% set commit = "2b61421" %}
+{% set sha256 = "548e52e380767a411ad56face6e1da3e2b9ec82139daabf87177e381585a8182" %}
 {% set cuda_compiler_version = cuda_compiler_version or "None" %}
 
 # versioning: want conda package and `psi4 --version` to match
@@ -111,7 +111,7 @@ requirements:
       #- pip                                           # internal builds of python modules, so usually off
     # qc req'd
     - gau2grid
-    - libint 2.13.1
+    - libint 2.14.1
     - libxc-c
     - optking >=0.5.0
     - qcelemental
@@ -130,7 +130,7 @@ requirements:
     - gauxc                                  # [unix]
     - highfive                               # [unix]  # indirect dep from gauxc
     - exchcxx                                # [unix]  # indirect dep from gauxc
-    - libcuest-dev 0.2.1.*                   # [linux and cuda_compiler_version != "None"]
+    - libcuest-dev 0.3.0.*                   # [linux and cuda_compiler_version != "None"]
     - libcublas-dev                          # [linux and cuda_compiler_version != "None"]
     - libcusolver-dev                        # [linux and cuda_compiler_version != "None"]
     - cuda-cudart-dev                        # [linux and cuda_compiler_version != "None"]
@@ -189,7 +189,7 @@ test:
     - eigen                                                              # [unix and build_platform == target_platform]
     - libboost-headers                                                   # [unix and build_platform == target_platform]
     - cuda-nvcc                              # [linux and cuda_compiler_version != "None"]
-    - libcuest-dev 0.2.1.*                   # [linux and cuda_compiler_version != "None"]
+    - libcuest-dev 0.3.0.*                   # [linux and cuda_compiler_version != "None"]
     - libcublas-dev                          # [linux and cuda_compiler_version != "None"]
     - libcusolver-dev                        # [linux and cuda_compiler_version != "None"]
     - cuda-cudart-dev                        # [linux and cuda_compiler_version != "None"]
