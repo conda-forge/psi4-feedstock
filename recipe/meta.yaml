@@ -130,6 +130,7 @@ requirements:
     - gauxc                                  # [unix]
     - highfive                               # [unix]  # indirect dep from gauxc
     - exchcxx                                # [unix]  # indirect dep from gauxc
+    - libmagma-devel                         # [linux and cuda_compiler_version != "None"]  # indirect dep from gauxc
     - libcuest-dev 0.3.0.*                   # [linux and cuda_compiler_version != "None"]
     - libcublas-dev                          # [linux and cuda_compiler_version != "None"]
     - libcusolver-dev                        # [linux and cuda_compiler_version != "None"]
