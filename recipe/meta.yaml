@@ -107,6 +107,7 @@ requirements:
     - pybind11
     - pybind11-abi
     - python
+    - libpython                              # [py>=315]
     - zlib                                             # pcmsolver detection, not direct dep, so ignore_run_exports above
       #- pip                                           # internal builds of python modules, so usually off
     # qc req'd
@@ -187,8 +188,10 @@ test:
     - cmake                                                              # [unix and build_platform == target_platform]
     - make                                                               # [unix and build_platform == target_platform]
     - pybind11                                                           # [unix and build_platform == target_platform]
+    - libpython                                                          # [py>=315]
     - eigen                                                              # [unix and build_platform == target_platform]
     - libboost-headers                                                   # [unix and build_platform == target_platform]
+    - libint-cxx-devel                                                   # [unix and build_platform == target_platform]
     - cuda-nvcc                              # [linux and cuda_compiler_version != "None"]
     - libcuest-dev 0.3.0.*                   # [linux and cuda_compiler_version != "None"]
     - libcublas-dev                          # [linux and cuda_compiler_version != "None"]
