@@ -119,7 +119,7 @@ requirements:
     - qcmanybody
     # qc opt'l, build-time
     - dkh
-    - libecpint
+    - libecpint >=1.1
     - pcmsolver
     - einsums >=1.1.3                        # [unix and not aarch64]
     - hdf5                                   # [unix and not aarch64]  # indirect dep from einsums, see also cbc
