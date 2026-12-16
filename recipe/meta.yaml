@@ -111,7 +111,7 @@ requirements:
       #- pip                                           # internal builds of python modules, so usually off
     # qc req'd
     - gau2grid
-    - libint 2.14.1
+    - libint-cxx-devel 2.14.1
     - libxc-c
     - optking >=0.5.0
     - qcelemental
@@ -146,7 +146,7 @@ requirements:
     - {{ pin_compatible('qcelemental', lower_bound='0.50.4', upper_bound='0.70') }}
     - {{ pin_compatible('qcengine', lower_bound='0.50', upper_bound='0.70') }}
     - {{ pin_compatible('qcmanybody', max_pin='x') }}
-    - {{ pin_compatible('libint', exact=True) }}    # ABI-wise x is good, but practically to fend off breakage from AM bumps, impose x.x or exact
+    #- {{ pin_compatible('libint', exact=True) }}    # ABI-wise x is good, but practically to fend off breakage from AM bumps, impose x.x or exact
   run_constrained:
     - pytest >=7.0.1
     # qc opt'l, run-time
