@@ -1,7 +1,7 @@
 {% set name = "psi4" %}
 {% set version = "1.12a6" %}
-{% set commit = "2b61421" %}
-{% set sha256 = "548e52e380767a411ad56face6e1da3e2b9ec82139daabf87177e381585a8182" %}
+{% set commit = "ebea2cf" %}
+{% set sha256 = "d835056a94cc213b8bbe063de661de6b4abcbc3a76b2d2a5d1309ee421ad5551" %}
 {% set cuda_compiler_version = cuda_compiler_version or "None" %}
 
 # versioning: want conda package and `psi4 --version` to match
@@ -137,10 +137,10 @@ requirements:
     - spdlog                                 # [unix and not aarch64]  # indirect dep from einsums
     - cpptrace                               # [unix and not aarch64]  # indirect dep from einsums
     - openorbitaloptimizer                   # [unix]
-    - gauxc                                  # [unix]
-    - highfive                               # [unix]  # indirect dep from gauxc
-    - exchcxx                                # [unix]  # indirect dep from gauxc
-    - libmagma-devel                         # [linux and cuda_compiler_version != "None"]  # indirect dep from gauxc
+    #- gauxc                                  # [unix]
+    #- highfive                               # [unix]  # indirect dep from gauxc
+    #- exchcxx                                # [unix]  # indirect dep from gauxc
+    #- libmagma-devel                         # [linux and cuda_compiler_version != "None"]  # indirect dep from gauxc
     - libcuest-dev 0.3.0.*                   # [linux and cuda_compiler_version != "None"]
     - libcublas-dev                          # [linux and cuda_compiler_version != "None"]
     - libcusolver-dev                        # [linux and cuda_compiler_version != "None"]
