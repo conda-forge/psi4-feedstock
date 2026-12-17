@@ -76,6 +76,15 @@ build:
 #      ~[343/1219] %SRC_DIR%\psi4\src\psi4\libsapt_solver\sapt.cc(68,5): error: use of undeclared identifier 'omp_set_max_active_levels'
 #      [1222/1222] Linking CXX shared library src\core.cp312-win_amd64.pyd lld-link: error: undefined symbol: __kmpc_dispatch_deinit
 
+# bkgd: the openblas threading story
+# * on non-x86_64, psi4 builds against netlib (libblas/liblapack.so) so that any libblas impl can be swapped in at runtime.
+#   the libblas run_export carries no build string, so even linux-64 (which links libmkl_rt directly) can end up with
+#   numpy/scipy/einsums/gauxc pulling libblas=*=*openblas into the same process.
+# * libopenblas comes in pthreads and openmp variants, and the solver defaults to pthreads, which performs badly (100m vs
+#   13m) with psi4's OpenMP (oversubscribes).
+# * `libopenblas * *openmp*` in run_constrained means: no effect if libopenblas absent (mkl, netlib, accelerate),
+#   but if present, it must be the openmp variant. (`openblas` pins its libopenblas exactly, so it's covered too.)
+
 # the arch story
 # * [Jun 2026] for the arch migrator (L aarch64 & ppc64le), I got the former working, never the latter. Latter's now been dropped from migrator, so removing here.
 # * [Jun 2026] gauxc runs try_compile which is bad for cross-compile. osx-arm64 native runners now available, so switching. (also 5x faster)
@@ -150,6 +159,7 @@ requirements:
     - {{ pin_compatible('qcmanybody', max_pin='x') }}
     #- {{ pin_compatible('libint', exact=True) }}    # ABI-wise x is good, but practically to fend off breakage from AM bumps, impose x.x or exact
   run_constrained:
+    - libopenblas * *openmp*                           # if blas resolves to openblas, insist on openmp variant
     - pytest >=7.0.1
     # qc opt'l, run-time
     - pylibefp ==0.6.2                                 # 0.6.2 provides windows arch
