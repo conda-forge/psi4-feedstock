@@ -1,7 +1,7 @@
 {% set name = "psi4" %}
-{% set version = "1.12a6" %}
-{% set commit = "ebea2cf" %}
-{% set sha256 = "d835056a94cc213b8bbe063de661de6b4abcbc3a76b2d2a5d1309ee421ad5551" %}
+{% set version = "1.12b6" %}
+{% set commit = "90381e4" %}
+{% set sha256 = "8324364debeef8061b02c15c24834aee07c2a2d1e97a0f7c13cb2b65cf11d86f" %}
 {% set cuda_compiler_version = cuda_compiler_version or "None" %}
 
 # versioning: want conda package and `psi4 --version` to match
@@ -122,7 +122,7 @@ requirements:
     # qc req'd
     - gau2grid
     - libint-cxx-devel 2.14.1
-    - libxc-c
+    - libxc-c * cpu*
     - optking >=0.5.0
     - qcelemental
     - qcengine
