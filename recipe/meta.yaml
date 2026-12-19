@@ -1,7 +1,7 @@
 {% set name = "psi4" %}
-{% set version = "1.12a5" %}
-{% set commit = "1804150" %}
-{% set sha256 = "3ead9e6cc656a90f3cd16d51b898957c7b5080a753308fa3f7d909ae01dfacfc" %}
+{% set version = "1.12b6" %}
+{% set commit = "90381e4" %}
+{% set sha256 = "8324364debeef8061b02c15c24834aee07c2a2d1e97a0f7c13cb2b65cf11d86f" %}
 {% set cuda_compiler_version = cuda_compiler_version or "None" %}
 
 # versioning: want conda package and `psi4 --version` to match
@@ -76,6 +76,15 @@ build:
 #      ~[343/1219] %SRC_DIR%\psi4\src\psi4\libsapt_solver\sapt.cc(68,5): error: use of undeclared identifier 'omp_set_max_active_levels'
 #      [1222/1222] Linking CXX shared library src\core.cp312-win_amd64.pyd lld-link: error: undefined symbol: __kmpc_dispatch_deinit
 
+# bkgd: the openblas threading story
+# * on non-x86_64, psi4 builds against netlib (libblas/liblapack.so) so that any libblas impl can be swapped in at runtime.
+#   the libblas run_export carries no build string, so even linux-64 (which links libmkl_rt directly) can end up with
+#   numpy/scipy/einsums/gauxc pulling libblas=*=*openblas into the same process.
+# * libopenblas comes in pthreads and openmp variants, and the solver defaults to pthreads, which performs badly (100m vs
+#   13m) with psi4's OpenMP (oversubscribes).
+# * `libopenblas * *openmp*` in run_constrained means: no effect if libopenblas absent (mkl, netlib, accelerate),
+#   but if present, it must be the openmp variant. (`openblas` pins its libopenblas exactly, so it's covered too.)
+
 # the arch story
 # * [Jun 2026] for the arch migrator (L aarch64 & ppc64le), I got the former working, never the latter. Latter's now been dropped from migrator, so removing here.
 # * [Jun 2026] gauxc runs try_compile which is bad for cross-compile. osx-arm64 native runners now available, so switching. (also 5x faster)
@@ -107,19 +116,20 @@ requirements:
     - pybind11
     - pybind11-abi
     - python
+    - libpython                              # [py>=315]
     - zlib                                             # pcmsolver detection, not direct dep, so ignore_run_exports above
       #- pip                                           # internal builds of python modules, so usually off
     # qc req'd
     - gau2grid
-    - libint 2.13.1
-    - libxc-c
+    - libint-cxx-devel 2.14.1
+    - libxc-c * cpu*
     - optking >=0.5.0
     - qcelemental
     - qcengine
     - qcmanybody
     # qc opt'l, build-time
     - dkh
-    - libecpint
+    - libecpint >=1.1
     - pcmsolver
     - einsums >=1.1.3                        # [unix and not aarch64]
     - hdf5                                   # [unix and not aarch64]  # indirect dep from einsums, see also cbc
@@ -127,10 +137,11 @@ requirements:
     - spdlog                                 # [unix and not aarch64]  # indirect dep from einsums
     - cpptrace                               # [unix and not aarch64]  # indirect dep from einsums
     - openorbitaloptimizer                   # [unix]
-    - gauxc                                  # [unix]
-    - highfive                               # [unix]  # indirect dep from gauxc
-    - exchcxx                                # [unix]  # indirect dep from gauxc
-    - libcuest-dev 0.2.1.*                   # [linux and cuda_compiler_version != "None"]
+    #- gauxc                                  # [unix]
+    #- highfive                               # [unix]  # indirect dep from gauxc
+    #- exchcxx                                # [unix]  # indirect dep from gauxc
+    #- libmagma-devel                         # [linux and cuda_compiler_version != "None"]  # indirect dep from gauxc
+    - libcuest-dev 0.3.0.*                   # [linux and cuda_compiler_version != "None"]
     - libcublas-dev                          # [linux and cuda_compiler_version != "None"]
     - libcusolver-dev                        # [linux and cuda_compiler_version != "None"]
     - cuda-cudart-dev                        # [linux and cuda_compiler_version != "None"]
@@ -146,8 +157,9 @@ requirements:
     - {{ pin_compatible('qcelemental', lower_bound='0.50.4', upper_bound='0.70') }}
     - {{ pin_compatible('qcengine', lower_bound='0.50', upper_bound='0.70') }}
     - {{ pin_compatible('qcmanybody', max_pin='x') }}
-    - {{ pin_compatible('libint', exact=True) }}    # ABI-wise x is good, but practically to fend off breakage from AM bumps, impose x.x or exact
+    #- {{ pin_compatible('libint', exact=True) }}    # ABI-wise x is good, but practically to fend off breakage from AM bumps, impose x.x or exact
   run_constrained:
+    - libopenblas * *openmp*                           # if blas resolves to openblas, insist on openmp variant
     - pytest >=7.0.1
     # qc opt'l, run-time
     - pylibefp ==0.6.2                                 # 0.6.2 provides windows arch
@@ -186,10 +198,12 @@ test:
     - cmake                                                              # [unix and build_platform == target_platform]
     - make                                                               # [unix and build_platform == target_platform]
     - pybind11                                                           # [unix and build_platform == target_platform]
+    - libpython                                                          # [py>=315]
     - eigen                                                              # [unix and build_platform == target_platform]
     - libboost-headers                                                   # [unix and build_platform == target_platform]
+    - libint-cxx-devel                                                   # [unix and build_platform == target_platform]
     - cuda-nvcc                              # [linux and cuda_compiler_version != "None"]
-    - libcuest-dev 0.2.1.*                   # [linux and cuda_compiler_version != "None"]
+    - libcuest-dev 0.3.0.*                   # [linux and cuda_compiler_version != "None"]
     - libcublas-dev                          # [linux and cuda_compiler_version != "None"]
     - libcusolver-dev                        # [linux and cuda_compiler_version != "None"]
     - cuda-cudart-dev                        # [linux and cuda_compiler_version != "None"]

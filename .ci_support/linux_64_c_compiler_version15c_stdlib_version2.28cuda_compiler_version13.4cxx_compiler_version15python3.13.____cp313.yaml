@@ -1,3 +1,5 @@
+DOCKER_PLATFORM:
+- linux/amd64
 c_compiler:
 - gcc
 c_compiler_version:
@@ -13,7 +15,7 @@ channel_targets:
 cuda_compiler:
 - cuda-nvcc
 cuda_compiler_version:
-- '13.0'
+- '13.4'
 cxx_compiler:
 - gxx
 cxx_compiler_version:
@@ -25,7 +27,7 @@ fmt:
 hdf5:
 - 1.14.6
 libboost_headers:
-- '1.88'
+- '1.90'
 mkl_devel:
 - '2025'
 numpy:
@@ -39,7 +41,7 @@ postgresql:
 pybind11_abi:
 - '11'
 python:
-- 3.14.* *_cp314
+- 3.13.* *_cp313
 spdlog:
 - '1.17'
 target_platform:
